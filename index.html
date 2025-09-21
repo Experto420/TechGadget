@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechGadget Store - Premium Electronics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --secondary: #3b82f6;
+            --accent: #f59e0b;
+            --light: #f3f4f6;
+            --dark: #1f2937;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: var(--light);
+            border-radius: 50px;
+            padding: 8px 15px;
+            margin-right: 15px;
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            outline: none;
+            padding: 0 10px;
+            width: 150px;
+        }
+
+        .cart-icon {
+            position: relative;
+            margin-left: 15px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            font-size: 12px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Page Container */
+        .page-container {
+            min-height: calc(100vh - 200px);
+            padding: 30px 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(to right, #2563eb, #3b82f6);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #e69008;
+        }
+
+        /* Products Section */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            font-size: 2rem;
+            color: var(--dark);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            height: 200px;
+            width: 100%;
+            background-color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .product-rating {
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .product-delivery {
+            color: var(--success);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .product-delivery i {
+            margin-right: 5px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 10px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .add-to-cart i {
+            margin-right: 8px;
+        }
+
+        .add-to-cart:hover {
+            background: #1e51c7;
+        }
+
+        /* Cart Page */
+        .cart-container {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .cart-item {
+            display: flex;
+            padding: 20px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .cart-item-image {
+            width: 120px;
+            height: 120px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+        }
+
+        .cart-item-info {
+            flex-grow: 1;
+        }
+
+        .cart-item-name {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            background: var(--light);
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .quantity-input {
+            width: 50px;
+            height: 30px;
+            text-align: center;
+            margin: 0 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 5px;
+        }
+
+        .remove-item {
+            color: var(--danger);
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-left: 15px;
+        }
+
+        .cart-summary {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .summary-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 25px 0;
+            padding-top: 15px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: #0da271;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .modal-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .modal-message {
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .modal-close {
+            padding: 10px 25px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #374151;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        /* Policy Pages */
+        .policy-content {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .policy-section {
+            margin-bottom: 30px;
+        }
+
+        .policy-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .policy-subtitle {
+            font-size: 1.3rem;
+            margin: 25px 0 15px;
+            color: var(--primary);
+        }
+
+        .policy-text {
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        /* Categories Page */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .category-name {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .category-desc {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .category-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .category-link i {
+            margin-left: 5px;
+            transition: transform 0.3s;
+        }
+
+        .category-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* About Us Page */
+        .about-hero {
+            background: linear-gradient(to right, #2563eb, #3b82f6);
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+            margin-bottom: 40px;
+            border-radius: 10px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            padding: 25px;
+        }
+
+        .team-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary);
+        }
+
+        .team-name {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .team-role {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+
+            nav ul {
+                margin: 15px 0;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 5px 10px;
+            }
+
+            .header-actions {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .cart-item {
+                flex-direction: column;
+            }
+
+            .cart-item-image {
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo" onclick="showPage('home')">
+                    <i class="fas fa-laptop"></i>
+                    TechGadget
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="#" onclick="showPage('home')">Home</a></li>
+                        <li><a href="#" onclick="showPage('products')">Products</a></li>
+                        <li><a href="#" onclick="showPage('categories')">Categories</a></li>
+                        <li><a href="#" onclick="showPage('about')">About Us</a></li>
+                        <li><a href="#" onclick="showPage('privacy')">Privacy Policy</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    <a href="#" class="cart-icon" onclick="showPage('cart')">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container page-container">
+        <!-- Home Page -->
+        <div id="home-page" class="page">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h1>Premium Tech Gadgets at Amazing Prices</h1>
+                <p>Discover the latest electronics with fast delivery and secure payment options</p>
+                <a href="#" class="btn" onclick="showPage('products')">Shop Now</a>
+            </section>
+
+            <!-- Featured Products -->
+            <h2 class="section-title">Featured Products</h2>
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="Wireless Earbuds Pro.jpg" alt="Wireless Earbuds Pro">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Wireless Earbuds Pro</h3>
+                        <div class="product-price">₹4,999</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(4.5/5)</span>
+                        </div>
+                        <div class="product-delivery">
+                            <i class="fas fa-shipping-fast"></i>
+                            Delivery in 2-4 days
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Wireless Earbuds Pro', 4999, 'https://via.placeholder.com/250')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/250" alt="Smart Watch Series 5">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Smart Watch Series 5</h3>
+                        <div class="product-price">₹12,499</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(4.9/5)</span>
+                        </div>
+                        <div class="product-delivery">
+                            <i class="fas fa-shipping-fast"></i>
+                            Delivery in 3-5 days
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Smart Watch Series 5', 12499, 'https://via.placeholder.com/250')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="Portable Bluetooth Speaker.png" alt="Portable Bluetooth Speaker">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Portable Bluetooth Speaker</h3>
+                        <div class="product-price">₹3,299</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(4.0/5)</span>
+                        </div>
+                        <div class="product-delivery">
+                            <i class="fas fa-shipping-fast"></i>
+                            Delivery in 1-3 days
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Portable Bluetooth Speaker', 3299, 'https://via.placeholder.com/250')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/250" alt="Wireless Charging Pad">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Wireless Charging Pad</h3>
+                        <div class="product-price">₹1,799</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(4.7/5)</span>
+                        </div>
+                        <div class="product-delivery">
+                            <i class="fas fa-shipping-fast"></i>
+                            Delivery in 4-6 days
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Wireless Charging Pad', 1799, 'https://via.placeholder.com/250')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Page -->
+        <div id="products-page" class="page" style="display: none;">
+            <h2 class="section-title">All Products</h2>
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/250" alt="Wireless Earbuds Pro">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Wireless Earbuds Pro</h3>
+                        <div class="product-price">₹4,999</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(4.5/5)</span>
+                        </div>
+                        <div class="product-delivery">
+                            <i class="fas fa-shipping-fast"></i>
+                            Delivery in 2-4 days
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Wireless Earbuds Pro', 4999, 'https://via.placeholder.com/250')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="Smart Watch Series.jpg" alt="Smart Watch Series 5">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Smart Watch Series 5</h3>
+                        <div class="product-price">₹12,499</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(4.9/5)</span>
+                        </div>
+                        <div class="product-delivery">
+                            <i class="fas fa-shipping-fast"></i>
+                            Delivery in 3-5 days
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Smart Watch Series 5', 12499, 'https://via.placeholder.com/250')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/250" alt="Portable Bluetooth Speaker">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Portable Bluetooth Speaker</h3>
+                        <div class="product-price">₹3,299</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(4.0/5)</span>
+                        </div>
+                        <div class="product-delivery">
+                            <i class="fas fa-shipping-fast"></i>
+                            Delivery in 1-3 days
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Portable Bluetooth Speaker', 3299, 'https://via.placeholder.com/250')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="Wireless Charging Pad.jpg" alt="Wireless Charging Pad">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Wireless Charging Pad</h3>
+                        <div class="product-price">₹1,799</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(4.7/5)</span>
+                        </div>
+                        <div class="product-delivery">
+                            <i class="fas fa-shipping-fast"></i>
+                            Delivery in 4-6 days
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Wireless Charging Pad', 1799, 'https://via.placeholder.com/250')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="Smartphone X3 Pro.png" alt="Smartphone X3 Pro">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Smartphone X3 Pro</h3>
+                        <div class="product-price">₹24,999</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(4.8/5)</span>
+                        </div>
+                        <div class="product-delivery">
+                            <i class="fas fa-shipping-fast"></i>
+                            Delivery in 3-6 days
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Smartphone X3 Pro', 24999, 'https://via.placeholder.com/250')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="Noise Cancelling Headphones.jpg" alt="Noise Cancelling Headphones">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Noise Cancelling Headphones</h3>
+                        <div class="product-price">₹8,499</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(4.6/5)</span>
+                        </div>
+                        <div class="product-delivery">
+                            <i class="fas fa-shipping-fast"></i>
+                            Delivery in 2-5 days
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Noise Cancelling Headphones', 8499, 'https://via.placeholder.com/250')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="4K Ultra HD Smart TV.jpeg" alt="4K Ultra HD Smart TV">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">4K Ultra HD Smart TV</h3>
+                        <div class="product-price">₹42,999</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(4.9/5)</span>
+                        </div>
+                        <div class="product-delivery">
+                            <i class="fas fa-shipping-fast"></i>
+                            Delivery in 5-7 days
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('4K Ultra HD Smart TV', 42999, 'https://via.placeholder.com/250')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="Gaming Console X.jpg" alt="Gaming Console X">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Gaming Console X</h3>
+                        <div class="product-price">₹35,999</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(4.8/5)</span>
+                        </div>
+                        <div class="product-delivery">
+                            <i class="fas fa-shipping-fast"></i>
+                            Delivery in 4-7 days
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Gaming Console X', 35999, 'https://via.placeholder.com/250')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories Page -->
+        <div id="categories-page" class="page" style="display: none;">
+            <h2 class="section-title">Product Categories</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="category-name">Smartphones & Tablets</h3>
+                    <p class="category-desc">Latest smartphones, tablets, and accessories from top brands</p>
+                    <a href="#" class="category-link" onclick="showPage('products')">
+                        Explore Products <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3 class="category-name">Computers & Laptops</h3>
+                    <p class="category-desc">Powerful laptops, desktops, and computer accessories</p>
+                    <a href="#" class="category-link" onclick="showPage('products')">
+                        Explore Products <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-headphones"></i>
+                    </div>
+                    <h3 class="category-name">Audio & Headphones</h3>
+                    <p class="category-desc">High-quality audio devices, headphones, and speakers</p>
+                    <a href="#" class="category-link" onclick="showPage('products')">
+                        Explore Products <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-tv"></i>
+                    </div>
+                    <h3 class="category-name">TV & Home Theater</h3>
+                    <p class="category-desc">Immersive entertainment with smart TVs and home theater systems</p>
+                    <a href="#" class="category-link" onclick="showPage('products')">
+                        Explore Products <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3 class="category-name">Gaming</h3>
+                    <p class="category-desc">Consoles, games, and accessories for gamers</p>
+                    <a href="#" class="category-link" onclick="showPage('products')">
+                        Explore Products <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3 class="category-name">Cameras & Drones</h3>
+                    <p class="category-desc">Capture your moments with professional cameras and drones</p>
+                    <a href="#" class="category-link" onclick="showPage('products')">
+                        Explore Products <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Us Page -->
+        <div id="about-page" class="page" style="display: none;">
+            <div class="about-hero">
+                <h2 class="section-title" style="color: white;">About TechGadget</h2>
+                <p>Your trusted partner for all tech needs since 2010</p>
+            </div>
+
+            <div class="policy-content">
+                <div class="policy-section">
+                    <h3 class="policy-subtitle">Our Story</h3>
+                    <p class="policy-text">
+                        Founded in 2010, TechGadget started as a small electronics store with a big vision: to make cutting-edge technology accessible to everyone. Over the years, we've grown into one of the leading e-commerce destinations for tech enthusiasts, offering a carefully curated selection of gadgets and electronics.
+                    </p>
+                    <p class="policy-text">
+                        Our mission is to provide our customers with the latest technology products at competitive prices, backed by exceptional customer service and fast, reliable delivery.
+                    </p>
+                </div>
+
+                <div class="policy-section">
+                    <h3 class="policy-subtitle">Why Choose Us?</h3>
+                    <p class="policy-text">
+                        <strong>Authentic Products:</strong> We source directly from manufacturers and authorized distributors to ensure you receive 100% genuine products with full warranties.
+                    </p>
+                    <p class="policy-text">
+                        <strong>Fast Delivery:</strong> We partner with leading logistics providers to ensure your orders are delivered within 0-7 days anywhere in the country.
+                    </p>
+                    <p class="policy-text">
+                        <strong>Secure Payments:</strong> Our checkout process is secured with Razorpay integration, ensuring your financial information is always protected.
+                    </p>
+                    <p class="policy-text">
+                        <strong>Expert Support:</strong> Our team of tech enthusiasts is always ready to help you choose the right product and provide after-sales support.
+                    </p>
+                </div>
+
+                <h3 class="section-title">Our Team</h3>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-photo">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h4 class="team-name">Rajesh Kumar</h4>
+                        <p class="team-role">Founder & CEO</p>
+                        <p>With over 15 years in the tech industry, Rajesh leads our vision and strategy.</p>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="team-photo">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h4 class="team-name">Priya Sharma</h4>
+                        <p class="team-role">Head of Operations</p>
+                        <p>Priya ensures our logistics and customer service run smoothly every day.</p>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="team-photo">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h4 class="team-name">Amit Patel</h4>
+                        <p class="team-role">Tech Curator</p>
+                        <p>Amit is responsible for selecting the best products that meet our quality standards.</p>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="team-photo">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h4 class="team-name">Sneha Desai</h4>
+                        <p class="team-role">Customer Support Lead</p>
+                        <p>Sneha and her team ensure our customers have the best shopping experience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Privacy Policy Page -->
+        <div id="privacy-page" class="page" style="display: none;">
+            <h2 class="section-title">Privacy Policy</h2>
+            <div class="policy-content">
+                <div class="policy-section">
+                    <p class="policy-text">Last Updated: September 21, 2023</p>
+                    <p class="policy-text">
+                        At TechGadget, we value your privacy and are committed to protecting your personal information. This Privacy Policy explains how we collect, use, and safeguard your data when you use our website and services.
+                    </p>
+                </div>
+
+                <div class="policy-section">
+                    <h3 class="policy-subtitle">Information We Collect</h3>
+                    <p class="policy-text">
+                        We may collect the following types of information when you use our website:
+                    </p>
+                    <p class="policy-text">
+                        <strong>Personal Information:</strong> When you create an account or place an order, we collect information such as your name, email address, shipping address, and phone number.
+                    </p>
+                    <p class="policy-text">
+                        <strong>Payment Information:</strong> When you make a purchase, we collect payment information through our secure payment processor, Razorpay. We do not store your full credit card details on our servers.
+                    </p>
+                    <p class="policy-text">
+                        <strong>Usage Data:</strong> We collect information about how you interact with our website, including your IP address, browser type, pages visited, and items viewed.
+                    </p>
+                </div>
+
+                <div class="policy-section">
+                    <h3 class="policy-subtitle">How We Use Your Information</h3>
+                    <p class="policy-text">
+                        We use your information for the following purposes:
+                    </p>
+                    <p class="policy-text">
+                        - To process and fulfill your orders<br>
+                        - To provide customer support and respond to your inquiries<br>
+                        - To improve our website and services<br>
+                        - To send you promotional offers and updates (with your consent)<br>
+                        - To prevent fraud and enhance security
+                    </p>
+                </div>
+
+                <div class="policy-section">
+                    <h3 class="policy-subtitle">Data Security</h3>
+                    <p class="policy-text">
+                        We implement appropriate security measures to protect your personal information from unauthorized access, alteration, or disclosure. All payment transactions are encrypted using SSL technology and processed through secure payment gateways.
+                    </p>
+                </div>
+
+                <div class="policy-section">
+                    <h3 class="policy-subtitle">Third-Party Services</h3>
+                    <p class="policy-text">
+                        We may use third-party services such as Razorpay for payment processing, and logistics partners for order delivery. These service providers have access to only the information necessary to perform their functions and are contractually obligated to protect your data.
+                    </p>
+                </div>
+
+                <div class="policy-section">
+                    <h3 class="policy-subtitle">Your Rights</h3>
+                    <p class="policy-text">
+                        You have the right to:
+                    </p>
+                    <p class="policy-text">
+                        - Access and update your personal information<br>
+                        - Opt-out of marketing communications<br>
+                        - Request deletion of your account and personal data<br>
+                        - Object to or restrict certain data processing activities
+                    </p>
+                    <p class="policy-text">
+                        To exercise these rights, please contact us at faterunehelp@gmail.com.
+                    </p>
+                </div>
+
+                <div class="policy-section">
+                    <h3 class="policy-subtitle">Changes to This Policy</h3>
+                    <p class="policy-text">
+                        We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new policy on this page and updating the "Last Updated" date.
+                    </p>
+                </div>
+
+                <div class="policy-section">
+                    <h3 class="policy-subtitle">Contact Us</h3>
+                    <p class="policy-text">
+                        If you have any questions about this Privacy Policy or our data practices, please contact us at:
+                    </p>
+                    <p class="policy-text">
+                        Email: privacy@techgadget.com<br>
+                        Phone: +91-6200812145<br>
+                        Address: TechGadget India, 123 Tech Park, Bangalore, India - 560001
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Page -->
+        <div id="cart-page" class="page" style="display: none;">
+            <h2 class="section-title">Your Shopping Cart</h2>
+            
+            <div class="cart-container">
+                <div id="cart-items">
+                    <!-- Cart items will be dynamically inserted here -->
+                    <p class="policy-text" id="empty-cart-message">Your cart is empty. Start shopping to add items!</p>
+                </div>
+            </div>
+
+            <div class="cart-summary">
+                <h3 class="summary-title">Order Summary</h3>
+                <div class="summary-item">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">₹0</span>
+                </div>
+                <div class="summary-item">
+                    <span>Shipping</span>
+                    <span id="cart-shipping">₹0</span>
+                </div>
+                <div class="summary-item">
+                    <span>Tax</span>
+                    <span id="cart-tax">₹0</span>
+                </div>
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span id="cart-total">₹0</span>
+                </div>
+                <button class="checkout-btn" onclick="placeOrder()">Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Development Modal -->
+    <div class="modal" id="dev-modal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-cogs"></i>
+            </div>
+            <h3 class="modal-title">Work in Progress</h3>
+            <p class="modal-message">
+                This feature is currently under development. Our team is working hard to bring you a seamless shopping experience. Thank you for your patience!
+            </p>
+            <button class="modal-close" onclick="closeModal()">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="#" onclick="showPage('products')">New Arrivals</a></li>
+                        <li><a href="#" onclick="showPage('products')">Best Sellers</a></li>
+                        <li><a href="#">Deals & Promotions</a></li>
+                        <li><a href="#">Gift Cards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Help</h3>
+                    <ul>
+                        <li><a href="#">Customer Service</a></li>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Returns & Exchanges</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#" onclick="showPage('about')">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#" onclick="showPage('privacy')">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 TechGadget Store. All rights reserved. | Payment processed securely via Razorpay</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Cart functionality
+        let cart = [];
+        const cartCountElement = document.querySelector('.cart-count');
+        const cartItemsElement = document.getElementById('cart-items');
+        const emptyCartMessage = document.getElementById('empty-cart-message');
+        const cartSubtotalElement = document.getElementById('cart-subtotal');
+        const cartShippingElement = document.getElementById('cart-shipping');
+        const cartTaxElement = document.getElementById('cart-tax');
+        const cartTotalElement = document.getElementById('cart-total');
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.style.display = 'none';
+            });
+
+            // Show the requested page
+            document.getElementById(`${pageId}-page`).style.display = 'block';
+
+            // If cart page, update cart display
+            if (pageId === 'cart') {
+                updateCartDisplay();
+            }
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Add to cart function
+        function addToCart(name, price, image) {
+            // Check if product already in cart
+            const existingProductIndex = cart.findIndex(item => item.name === name);
+            
+            if (existingProductIndex !== -1) {
+                // Product exists, increase quantity
+                cart[existingProductIndex].quantity += 1;
+            } else {
+                // Add new product to cart
+                cart.push({
+                    name: name,
+                    price: price,
+                    image: image,
+                    quantity: 1
+                });
+            }
+            
+            // Update cart count
+            updateCartCount();
+            
+            // Show confirmation
+            alert(`${name} has been added to your cart!`);
+            
+            // Redirect to cart page
+            showPage('cart');
+        }
+
+        // Update cart count
+        function updateCartCount() {
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCountElement.textContent = totalItems;
+        }
+
+        // Update quantity
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            
+            // Remove item if quantity is 0
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            
+            updateCartCount();
+            updateCartDisplay();
+        }
+
+        // Update cart display
+        function updateCartDisplay() {
+            if (cart.length === 0) {
+                emptyCartMessage.style.display = 'block';
+                cartItemsElement.innerHTML = '<p class="policy-text" id="empty-cart-message">Your cart is empty. Start shopping to add items!</p>';
+            } else {
+                emptyCartMessage.style.display = 'none';
+                let cartHTML = '';
+                
+                cart.forEach((item, index) => {
+                    cartHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-image">
+                            <img src="${item.image}" alt="${item.name}">
+                        </div>
+                        <div class="cart-item-info">
+                            <h3 class="cart-item-name">${item.name}</h3>
+                            <div class="cart-item-price">₹${item.price.toLocaleString()}</div>
+                            <div class="quantity-selector">
+                                <button class="quantity-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                                <input type="number" class="quantity-input" value="${item.quantity}" min="1" readonly>
+                                <button class="quantity-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                                <button class="remove-item" onclick="removeFromCart(${index})">
+                                    <i class="fas fa-trash"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                });
+                
+                cartItemsElement.innerHTML = cartHTML;
+            }
+            
+            updateOrderSummary();
+        }
+
+        // Remove from cart
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartCount();
+            updateCartDisplay();
+        }
+
+        // Update order summary
+        function updateOrderSummary() {
+            const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const shipping = subtotal > 0 ? 50 : 0;
+            const tax = subtotal * 0.18; // 18% tax
+            const total = subtotal + shipping + tax;
+            
+            cartSubtotalElement.textContent = `₹${subtotal.toLocaleString()}`;
+            cartShippingElement.textContent = `₹${shipping.toLocaleString()}`;
+            cartTaxElement.textContent = `₹${tax.toLocaleString()}`;
+            cartTotalElement.textContent = `₹${total.toLocaleString()}`;
+        }
+
+        // Place order
+        function placeOrder() {
+            if (cart.length === 0) {
+                alert('Your cart is empty. Add some items before placing an order.');
+                return;
+            }
+            
+            // Show development modal
+            document.getElementById('dev-modal').style.display = 'flex';
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('dev-modal').style.display = 'none';
+        }
+
+        // Initialize page
+        window.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>
